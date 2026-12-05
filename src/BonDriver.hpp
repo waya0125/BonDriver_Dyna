@@ -5,9 +5,9 @@
 #ifdef _WIN32
 
 #include "IBonDriver2.h"
-#include "B25Decoder.hpp"
+#include "bondriver_common/B25Decoder.hpp"
 #include "DyudDevice.hpp"
-#include "Settler.hpp"
+#include "bondriver_common/Settler.hpp"
 #include "StreamAligner.hpp"
 
 #include <condition_variable>
@@ -79,8 +79,8 @@ private:
     XORCipher active_xor_;
     bool active_xor_enabled_ = false;
     Aligner aligner_;
-    Settler settler_;
-    B25Decoder b25_;
+    bondriver_common::Settler settler_{15000, 200000};
+    bondriver_common::B25Decoder b25_;
     bool b25_active_ = false;
     int last_resyncs_ = 0;
 

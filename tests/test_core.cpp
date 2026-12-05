@@ -2,8 +2,8 @@
 // Copyright (c) 2026 waya0125
 #include "Crypto.hpp"
 #include "DyudDevice.hpp"
-#include "Multi2.hpp"
-#include "Settler.hpp"
+#include "bondriver_common/Multi2.hpp"
+#include "bondriver_common/Settler.hpp"
 #include "StreamAligner.hpp"
 
 #include <array>
@@ -86,7 +86,7 @@ void TestXORCipherRoundTrip() {
 }
 
 void TestSettler() {
-    dyna::Settler s(3, 100);
+    bondriver_common::Settler s(3, 100);
     std::vector<uint8_t> pkts(188 * 4, 0);
     // pkt 0: PAT (PID 0, CC 0)
     pkts[0] = 0x47; pkts[1] = 0x00; pkts[2] = 0x00; pkts[3] = 0x10;
@@ -119,7 +119,7 @@ void TestMulti2RoundTrip() {
     for (int i = 0; i < 8; ++i) cbc[i] = uint8_t(0x80 + i);
     for (int i = 0; i < 16; ++i) ks[i] = uint8_t(0xa0 + i);
 
-    dyna::Multi2Cipher m(sys_key, cbc, 4);
+    bondriver_common::Multi2Cipher m(sys_key, cbc, 4);
     m.SetScrambleKey(ks);
     assert(m.Keyed());
 

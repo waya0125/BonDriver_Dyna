@@ -8,14 +8,14 @@ set(CMAKE_CXX_EXTENSIONS OFF)
 # MSVC ビルド時は CRT を静的リンク（/MT）し、VC++ 再頒布可能パッケージ不要にする
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
+add_subdirectory(third_party/BonDriver_common)
+
 add_library(dyna_core STATIC
     src/Crypto.cpp
     src/StreamAligner.cpp
-    src/Settler.cpp
-    src/Multi2.cpp
-    src/B25Decoder.cpp
 )
-target_include_directories(dyna_core PUBLIC src include)
+target_include_directories(dyna_core PUBLIC src)
+target_link_libraries(dyna_core PUBLIC bondriver_common_iface bondriver_common_b25)
 
 if(WIN32)
     add_library(BonDriver_Dyna SHARED
@@ -40,7 +40,7 @@ if(WIN32)
     endif()
 
     add_executable(bon_test tests/bon_test.cpp)
-    target_include_directories(bon_test PRIVATE include)
+    target_link_libraries(bon_test PRIVATE bondriver_common_iface)
     target_compile_definitions(bon_test PRIVATE UNICODE _UNICODE WIN32_LEAN_AND_MEAN NOMINMAX)
     if(MINGW)
         target_link_options(bon_test PRIVATE -static -static-libgcc -static-libstdc++)

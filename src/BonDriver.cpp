@@ -77,7 +77,7 @@ const BOOL BonDriverDyna::OpenTuner(void) {
     }
     b25_active_ = false;
     if (cfg_.enable_b25) {
-        BcasTransport tr;
+        bondriver_common::BcasTransport tr;
         tr.reset = [this]() { return dev_.ResetBcas(); };
         tr.transmit = [this](const uint8_t* apdu, size_t len, std::vector<uint8_t>& resp) {
             return dev_.TransmitBcas(apdu, len, resp);
